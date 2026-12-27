@@ -1,0 +1,40 @@
+{
+  "name": "bvs_construction",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "vite",
+    "typecheck": "tsc",
+    "build": "tsc && vite build && node seo.mjs",
+    "lint": "biome lint src"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vijayavenkatesh975/BVS_Construction.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/vijayavenkatesh975/BVS_Construction/issues"
+  },
+  "homepage": "https://github.com/vijayavenkatesh975/BVS_Construction#readme",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

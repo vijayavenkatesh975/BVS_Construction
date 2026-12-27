@@ -1,0 +1,104 @@
+[
+	[
+		"Survey & marking",
+		"Walk the vacant plot, verify boundaries and mark building lines against a survey.",
+		"Confirm access, setbacks and a reference level.",
+		"Survey pegs"
+	],
+	[
+		"Excavation",
+		"Open pits along the marked grid for foundation work.",
+		"Have the engineer check exposed soil and water conditions.",
+		"Excavation base"
+	],
+	[
+		"Foundation & footings",
+		"Plain cement concrete (PCC) makes a clean base. Inspect footing steel and shuttering before pouring and curing concrete.",
+		"Record reinforcement and cover approval before the pour.",
+		"PCC · Footing cage"
+	],
+	[
+		"Plinth beam",
+		"Build foundation necks and the plinth beam at the base of the walls.",
+		"Check levels, beam continuity and service openings.",
+		"Plinth · Beam"
+	],
+	[
+		"Backfill & compaction",
+		"Place approved fill in successive layers and compact each layer.",
+		"Review moisture and compaction records before covering.",
+		"Compacted layers"
+	],
+	[
+		"Concrete columns",
+		"Tie reinforcement, close formwork, place concrete and maintain curing.",
+		"Check alignment, ties and the curing log.",
+		"Steel · Shuttering"
+	],
+	[
+		"Masonry to sill",
+		"Lay staggered brick or block courses up to the bottom of the windows.",
+		"Compare openings with the window schedule.",
+		"Window sill"
+	],
+	[
+		"Lintel beams",
+		"Raise jambs and form supports over door and window openings.",
+		"Verify lintel details and levels with the engineer.",
+		"Lintel · Opening"
+	],
+	[
+		"Upper masonry",
+		"Complete wall courses above lintels up to the roof line.",
+		"Review vertical alignment and junction details.",
+		"Wall head"
+	],
+	[
+		"Slab preparation",
+		"Set up temporary shuttering and tie roof steel. Coordinate conduits and sleeves before casting.",
+		"Obtain pre-pour clearance for props, steel and embedded services.",
+		"Formwork · Steel"
+	],
+	[
+		"Roof slab",
+		"Place and consolidate concrete, then protect the slab during curing.",
+		"Confirm curing arrangements and approved prop removal timing.",
+		"Slab · Curing"
+	],
+	[
+		"Parapet & waterproofing",
+		"Form terrace edges, drainage falls and waterproofing upturns.",
+		"Review outlet details and water test results.",
+		"Terrace edge"
+	],
+	[
+		"Electrical & plumbing",
+		"Coordinate first fix before concealment. Slab conduits go in before the pour and below-floor pipes before closing floors.",
+		"Ask trades to document routes and test pipes and wiring before covering.",
+		"Power · Water"
+	],
+	[
+		"Plaster & curing",
+		"Prepare surfaces, apply specified internal and external coats and cure as required.",
+		"Review corners, flatness and moisture before finishing.",
+		"Render · Masonry"
+	],
+	[
+		"Fixtures & finishes",
+		"Fit flooring, windows, doors, sanitary fittings and electrical fixtures.",
+		"Try every latch, tap and switch with the relevant trade.",
+		"Frames · Flooring"
+	],
+	[
+		"Paint & detailing",
+		"Prime prepared surfaces, apply finish coats and complete trim work.",
+		"Review colour samples and inspect edges in daylight.",
+		"Primer · Finish"
+	],
+	[
+		"Inspection & handover",
+		"Walk through the home, close outstanding items and organise final cleaning and keys.",
+		"Collect applicable test reports, manuals and maintenance notes.",
+		"Final walkthrough"
+	]
+]
