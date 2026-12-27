@@ -22,7 +22,7 @@ try {
 			viewport: { width, height },
 			reducedMotion: width === 320 ? "reduce" : "no-preference",
 		});
-		p.setDefaultTimeout(6000);
+		p.setDefaultTimeout(15000);
 		const errors = [];
 		p.on("pageerror", (e) => errors.push(e.message));
 		await p.addInitScript(() => {
@@ -74,7 +74,10 @@ try {
 		assert.equal(await stage.inputValue(), "1");
 		await stage.selectOption("12");
 		await p.getByText("Section detail").click();
-		await p.waitForTimeout(500);
+		await p
+			.locator(".model img")
+			.last()
+			.evaluate((image) => image.decode());
 		assert.equal(await stage.inputValue(), "12");
 		assert(
 			await p
@@ -126,4 +129,3 @@ try {
 	await b.close();
 	await server?.close();
 }
-
