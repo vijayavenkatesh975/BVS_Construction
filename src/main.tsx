@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import {
 	ArrowDown,
 	ArrowUpRight,
-	Copy,
 	Download,
 	Phone,
 	MessageCircle,
@@ -18,24 +17,51 @@ import {
 	MapPin,
 } from "lucide-react";
 import Journey from "./Journey";
-import Brief, { phone, wa } from "./Brief";
+import Brief from "./Brief";
+import { Language, useText, tel, wa } from "./core";
+import { Experience, Card, FAQ } from "./home";
+import Tools from "./Tools";
+import c from "./company.json";
+import "@fontsource-variable/noto-sans-tamil";
 import "./style.css";
+import "./premium.css";
 const links = {
 	home: "Home",
 	about: "About",
 	services: "Services",
 	journey: "Construction Journey",
-	consultancy: "Consultancy",
+	consultancy: "Requirements",
+	planning: "Online planning",
+	tools: "Customer tools",
 	portfolio: "Portfolio",
 	faq: "FAQ",
+	card: "Visiting card",
 	contact: "Contact",
 };
-const chat =
-	wa +
-	encodeURIComponent(
-		"Hello Balu, I would like to discuss a home with BVS Construction.",
-	);
+const tamilLinks = [
+	"முகப்பு",
+	"அறிமுகம்",
+	"சேவைகள்",
+	"கட்டுமானம்",
+	"தேவைகள்",
+	"இணைய ஆலோசனை",
+	"கருவிகள்",
+	"கையேடு",
+	"கேள்விகள்",
+	"தொடர்பு அட்டை",
+	"தொடர்பு",
+];
 function Actions() {
+	const t = useText();
+	const chat =
+		wa +
+		encodeURIComponent(
+			t(
+				"Hello Balu, I would like to discuss my home.",
+				"வணக்கம் பாலு, வீடு கட்டுவது பற்றிப் பேச விரும்புகிறேன்.",
+			),
+		);
+
 	return (
 		<div
 			className="actions"
@@ -53,12 +79,12 @@ function Actions() {
 		>
 			<a className="solid btn" href={chat}>
 				<MessageCircle />
-				WhatsApp Balu
+				WhatsApp
 				<ArrowUpRight />
 			</a>
-			<a className="btn" href="tel:+916384016953">
+			<a className="btn" href={tel}>
 				<Phone />
-				Call Balu
+				{t("Call Balu", "அழைக்க")}
 			</a>
 		</div>
 	);
@@ -73,7 +99,8 @@ function Brand() {
 		</a>
 	);
 }
-function Nav() {
+function Nav({ lang, flip }: { lang: number; flip: () => void }) {
+	const t = useText();
 	const [dark, theme] = useState(localStorage.theme === "dark");
 	const [menu, show] = useState(false);
 	const [more, expand] = useState(false);
@@ -84,7 +111,23 @@ function Nav() {
 		localStorage.theme = dark ? "dark" : "light";
 	}, [dark]);
 	useEffect(() => {
+		let anchor = scrollY;
+		let reveal = 0;
 		function scroll() {
+			clearTimeout(reveal);
+			reveal = window.setTimeout(
+				() => nav.current?.classList.remove("hiddenNav"),
+				650,
+			);
+			if (Math.abs(scrollY - anchor) > 48) {
+				nav.current?.classList.toggle(
+					"hiddenNav",
+					scrollY > anchor &&
+						scrollY > 160 &&
+						!nav.current.querySelector("[aria-expanded=true]"),
+				);
+				anchor = scrollY;
+			}
 			const y = document.documentElement.scrollHeight - innerHeight;
 			document.documentElement.style.setProperty(
 				"--progress",
@@ -118,12 +161,13 @@ function Nav() {
 		document.addEventListener("pointerdown", close);
 		document.addEventListener("keydown", close);
 		return () => {
+			clearTimeout(reveal);
 			window.removeEventListener("scroll", scroll);
 			document.removeEventListener("pointerdown", close);
 			document.removeEventListener("keydown", close);
 		};
 	}, []);
-	const items = Object.entries(links).map(([id, name]) => (
+	const items = Object.entries(links).map(([id, name], i) => (
 		<a
 			key={id}
 			href={`#${id}`}
@@ -133,7 +177,7 @@ function Nav() {
 				expand(false);
 			}}
 		>
-			{name}
+			{lang ? tamilLinks[i] : name}
 		</a>
 	));
 	return (
@@ -146,31 +190,41 @@ function Nav() {
 					aria-expanded={more}
 					onClick={() => expand(!more)}
 				>
-					More
+					{t("More", "மேலும்")}
 					<ChevronDown />
 				</button>
 				<div className={`dropdown ${more ? "visible" : ""}`}>
 					{items.slice(5)}
 				</div>
 			</nav>
+			<button className="language" type="button" onClick={flip}>
+				{lang ? "EN" : "தமிழ்"}
+			</button>
 			<button
 				type="button"
 				className="icon"
-				aria-label="Toggle dark theme"
+				aria-label={t("Toggle dark theme", "நிறம் மாற்று")}
 				aria-pressed={dark}
-				onClick={() => theme(!dark)}
+				onClick={() =>
+					"startViewTransition" in document &&
+					!matchMedia("(prefers-reduced-motion:reduce)").matches
+						? document.startViewTransition(() => {
+								theme(!dark);
+							})
+						: theme(!dark)
+				}
 			>
 				{dark ? <Sun /> : <Moon />}
 			</button>
 			<a className="btn solid" href="#contact">
-				Contact
+				{t("Contact", "தொடர்பு")}
 				<ArrowUpRight />
 			</a>
 			<button
 				type="button"
 				className="mobile icon"
 				aria-expanded={menu}
-				aria-label="Menu"
+				aria-label={t("Menu", "பட்டி")}
 				onClick={() => show(!menu)}
 			>
 				{menu ? <X /> : <Menu />}
@@ -178,209 +232,278 @@ function Nav() {
 		</header>
 	);
 }
-const faq = [
-	[
-		"Where does BVS build?",
-		"Full construction is available in Virudhachalam and surrounding areas, Tamil Nadu. Share your location to check consultation availability.",
-	],
-	[
-		"What determines the cost?",
-		"Site conditions, built-up area, floor count, materials and finishes all affect cost. Send your brief to discuss a site-specific estimate.",
-	],
-	[
-		"Can I share an existing plan?",
-		"Yes. Complete the brief and attach your plan directly in the WhatsApp conversation.",
-	],
-	[
-		"Are these completed BVS homes?",
-		"All visuals are educational concepts. For an actual build, use drawings approved for your site.",
-	],
-];
-function App() {
-	const [copy, status] = useState("Copy number");
+function Site({ lang, flip }: { lang: number; flip: () => void }) {
+	const t = useText();
+	const [mode, change] = useState(0);
+	const card = location.pathname.startsWith("/card");
+	useEffect(() => {
+		document.documentElement.lang = lang ? "ta" : "en";
+		localStorage.lang = String(lang);
+	}, [lang]);
 	useEffect(() => {
 		const observer = new IntersectionObserver((entries) => {
 			for (const e of entries)
 				if (e.isIntersecting) e.target.classList.add("in");
 		});
-		for (const el of document.querySelectorAll("article, form, .book"))
+		for (const el of document.querySelectorAll("article,form,.book,section h2"))
 			observer.observe(el);
+		if (location.hash)
+			document.getElementById(location.hash.slice(1))?.scrollIntoView();
 		return () => observer.disconnect();
 	}, []);
+	if (card)
+		return (
+			<main className="cardPage grid">
+				<div className="wrap row">
+					<a href="/">← BVS Construction</a>
+					<button type="button" onClick={flip}>
+						{lang ? "EN" : "தமிழ்"}
+					</button>
+				</div>
+				<Card />
+			</main>
+		);
 	return (
 		<>
-			<Nav />
+			<Nav lang={lang} flip={flip} />
 			<main>
 				<section id="home" className="grid">
 					<div className="hero wrap">
 						<div className="intro">
 							<div className="eyebrow">
 								<MapPin />
-								Virudhachalam, Tamil Nadu
+								{t("Virudhachalam, Tamil Nadu", "விருத்தாசலம், தமிழ்நாடு")}
 							</div>
-							<h1>
+							<h1 lang="en">
 								BVS
 								<br />
-								Construction<span>.</span>
+								<b>
+									Construction<span>.</span>
+								</b>
 							</h1>
 							<p>
-								Build your home with Balu.{" "}
-								<strong>25+ years of experience</strong> in construction,
-								serving Virudhachalam and surrounding areas.
+								{t(
+									"From foundation to handover, plan your home with Balu.",
+									"அடித்தளம் முதல் சாவி பெறும் வரை, பாலுவுடன் உங்கள் வீட்டைத் திட்டமிடுங்கள்.",
+								)}{" "}
+								<strong>
+									{t("25+ years of experience.", "25+ ஆண்டுகள் அனுபவம்.")}
+								</strong>
 							</p>
+							<a href="#consultancy" className="btn solid primary">
+								{t("Tell us your requirements", "தேவைகளைப் பகிருங்கள்")}
+								<ArrowUpRight />
+							</a>
 							<Actions />
 						</div>
 						<figure>
 							<img
-								src="/house17.svg"
-								alt="Concept of a single-storey home with a shaded entrance and terrace"
+								src="/house16.svg"
+								alt={t(
+									"Concept home with roof terrace",
+									"மொட்டை மாடியுடன் மாதிரி வீடு",
+								)}
 							/>
-							<figcaption>Fig. 01　/　Concept residence</figcaption>
+							<figcaption>
+								{t("Fig. 01 / Concept residence", "01 / மாதிரி வீடு")}
+							</figcaption>
 						</figure>
 						<a className="explore" href="#journey">
 							<ArrowDown />
-							Explore the 17 stages
+							{t("Explore the 16 stages", "16 கட்டங்களைப் பார்க்க")}
 						</a>
 					</div>
 				</section>
 				<section id="about" className="wrap split">
 					<div>
-						<div className="eyebrow">About the builder</div>
-						<h2>Meet Balu</h2>
+						<div className="eyebrow">{t("Meet Balu", "பாலு அறிமுகம்")}</div>
+						<Experience />
 					</div>
-					<p>
-						With 25+ years of construction experience, Balu is your contact at
-						BVS Construction. Start with your plot, the rooms you need and what
-						you’d like to spend. Discuss the work in stages before deciding how
-						to proceed.
-					</p>
+					<div>
+						<h2>{t("Years of experience", "ஆண்டுகள் அனுபவம்")}</h2>
+						<p>
+							{t(
+								"Balu is the builder at BVS Construction. Start with your plot, your priorities and your budget. Discuss plans, costs and each stage before work begins.",
+								"BVS Construction கட்டுநர் பாலுவிடம் உங்கள் மனை, தேவைகள், செலவுத் திட்டம் பற்றிப் பேசுங்கள். பணிக்கு முன் ஒவ்வொரு கட்டத்தையும் அறியுங்கள்.",
+							)}
+						</p>
+						<b>{c.area[lang]}</b>
+					</div>
 				</section>
 				<section id="services" className="wrap">
-					<div className="eyebrow">Services</div>
-					<h2>Building your home</h2>
+					<div className="eyebrow">{t("Services", "சேவைகள்")}</div>
+					<h2>{t("Where shall we start?", "எங்கிருந்து தொடங்கலாம்?")}</h2>
 					<div className="cards">
 						{[House, Compass, Layers].map((Icon, i) => (
-							<article key={["build", "plan", "site"][i]}>
+							<article key={links[(["home", "about", "services"] as const)[i]]}>
 								<Icon />
 								<h3>
 									{
 										[
-											"Residential construction",
-											"Planning & consultation",
-											"Site coordination",
+											t("Full construction", "முழுக் கட்டுமானம்"),
+											t("Online floor planning", "இணையவழித் திட்டம்"),
+											t("Consultation", "ஆலோசனை"),
 										][i]
 									}
 								</h3>
 								<p>
 									{
 										[
-											"Full construction for homes in and around Virudhachalam.",
-											"Discuss layouts, material choices and options for renovating an existing home.",
-											"Ask about site supervision and coordination of structural work with your engineer.",
+											t(
+												"Discuss your plot, site assessment, plans and estimate before construction, finishing and handover.",
+												"மனை ஆய்வு, திட்டம், மதிப்பீடு முதல் கட்டுமானம், ஒப்படைப்பு வரை பேசலாம்.",
+											),
+											t(
+												"Share your dimensions, room ideas, parking and reference plans.",
+												"அளவு, அறைகள், வாகன நிறுத்தம், மாதிரி வரைபடம் பகிருங்கள்.",
+											),
+											t(
+												"Explore materials, layout, budget and future expansion.",
+												"பொருட்கள், அமைப்பு, செலவு, எதிர்கால விரிவாக்கம் பற்றி அறியுங்கள்.",
+											),
 										][i]
 									}
 								</p>
+								<button
+									className="btn"
+									type="button"
+									onClick={() => {
+										change([1, 2, 0][i]);
+										location.hash = "consultancy";
+									}}
+								>
+									{t("Get started", "தொடங்க")}
+									<ArrowUpRight />
+								</button>
 							</article>
 						))}
 					</div>
-					<p>
-						Confirm service scope and availability with Balu before proceeding.
-					</p>
 				</section>
 				<Journey />
-				<div className="wrap notes">
-					<p>
-						Soil, methods and approved drawings determine the sequence. Material
-						grades, depths, reinforcement schedules, spacing and structural
-						decisions require project-specific approval by a qualified engineer.
-					</p>
-					<details>
-						<summary>Construction glossary</summary>
-						<p>
-							PCC is plain cement concrete. Shuttering is temporary moulding for
-							concrete. A plinth is the raised base of a building. A sill sits
-							below a window and a lintel spans an opening. Curing maintains
-							conditions for concrete or plaster to gain strength.
-						</p>
-					</details>
-				</div>
-				<section id="consultancy" className="wrap split">
-					<div>
-						<div className="eyebrow">Consultancy</div>
-						<h2>
-							Tell us about
-							<br />
-							your home
-						</h2>
-						<p>
-							Prepare a brief in three steps, then review and send it to Balu on
-							WhatsApp.
-						</p>
+				<section id="consultancy" className="wrap block">
+					<div className="eyebrow">
+						{t("Customer requirements", "வாடிக்கையாளர் தேவைகள்")}
 					</div>
-					<Brief />
+					<h2>{t("Tell us about your home", "உங்கள் வீட்டுத் தேவைகள்")}</h2>
+					<p>
+						{t(
+							"Full construction around Virudhachalam is subject to site confirmation. Skip optional questions and review before sending.",
+							"விருத்தாசலம் அருகே இடத்தை உறுதி செய்த பின் கட்டுமானம். விருப்பக் கேள்விகளைத் தவிர்த்து அனுப்பும் முன் சரிபார்க்கவும்.",
+						)}
+					</p>
+					<Brief mode={mode} change={change} />
 				</section>
+				<section id="planning" className="wrap split">
+					<h2>{t("Online planning", "இணைய ஆலோசனை")}</h2>
+					<div>
+						<p>
+							{t(
+								"Discuss your plot from anywhere. Bring a sketch or describe your rooms. Preliminary guidance requires professional approval before building.",
+								"எங்கிருந்தும் உங்கள் வரைபடம் அல்லது அறைத் தேவைகளைப் பகிரலாம். கட்டும் முன் நிபுணர் ஒப்புதல் அவசியம்.",
+							)}
+						</p>
+						<button
+							className="btn"
+							type="button"
+							onClick={() => {
+								change(2);
+								location.hash = "consultancy";
+							}}
+						>
+							{t("Start online planning", "திட்டமிடத் தொடங்க")}
+						</button>
+					</div>
+				</section>
+				<Tools />
 				<section id="portfolio" className="wrap split">
 					<div className="book">
 						<Brand />
-						<strong>
-							Residential
-							<br />
-							construction
-						</strong>
-						<img src="/detail17.svg" alt="Concept elevation" />
+						<strong>{t("Residential guide", "வீடு கட்டும் வழிகாட்டி")}</strong>
+						<img src={t("/detail16.svg", "/ta16.svg")} alt="" />
 					</div>
 					<div>
-						<div className="eyebrow">Illustrated portfolio</div>
-						<h2>Your construction guide</h2>
+						<div className="eyebrow">
+							{t("Illustrated portfolio", "விளக்கக் கையேடு")}
+						</div>
+						<h2>{t("From plot to keys", "மனை முதல் சாவி வரை")}</h2>
 						<p>
-							Take all 17 stages offline with labelled drawings, material checks
-							and a checklist for your first conversation.
+							{t(
+								"Our project portfolio is being prepared. Explore 16 illustrated stages and discuss your own requirements with Balu.",
+								"பணித்தொகுப்பு தயாராகிறது. 16 மாதிரிக் கட்டங்களைப் பார்த்து உங்கள் தேவைகளை பாலுவிடம் பகிருங்கள்.",
+							)}
 						</p>
-						<a className="btn solid" download href="/BVS.pdf">
-							<Download />
-							Download PDF · 22 pages
-						</a>
+						<div className="choices">
+							{["English", "தமிழ்"].map((x, i) => (
+								<a
+									key={x}
+									className="btn solid"
+									download
+									href={i ? "/BVS-ta.pdf" : "/BVS.pdf"}
+								>
+									<Download />
+									{x} PDF
+								</a>
+							))}
+						</div>
 					</div>
 				</section>
-				<section id="faq" className="wrap split">
-					<h2>Common questions</h2>
-					<div>
-						{faq.map(([q, a]) => (
-							<details key={q}>
-								<summary>{q}</summary>
-								<p>{a}</p>
-							</details>
-						))}
-					</div>
-				</section>
+				<FAQ />
+				<Card />
 				<section id="contact" className="grid">
 					<div className="wrap">
-						<div className="eyebrow">Contact Balu</div>
-						<h2>{phone}</h2>
+						<div className="eyebrow">
+							{t("Contact Balu", "பாலுவைத் தொடர்புகொள்ள")}
+						</div>
+						<h2>{c.phone}</h2>
 						<Actions />
-						<button
-							type="button"
-							onClick={async () => {
-								try {
-									await navigator.clipboard.writeText(phone);
-									status("Number copied");
-								} catch {
-									status("Select the number above to copy");
+						<div className="choices">
+							<a
+								href={
+									wa +
+									encodeURIComponent(
+										t(
+											"Hello Balu, please call me to discuss my home.",
+											"வணக்கம் பாலு, வீட்டைப் பற்றிப் பேச என்னை அழைக்கவும்.",
+										),
+									)
 								}
-							}}
-						>
-							<Copy />
-							{copy}
-						</button>
+							>
+								{t("Request a callback", "அழைக்கக் கோருக")}
+							</a>
+							<a href="/card/">{t("Visiting card", "தொடர்பு அட்டை")}</a>
+							<a href="#consultancy">{t("Enquire", "விசாரிக்க")}</a>
+						</div>
 					</div>
 				</section>
 			</main>
 			<footer className="wrap row">
 				<Brand />
-				Virudhachalam & surrounding areas, Tamil Nadu, India
-				<a href="#home">Back to top ↑</a>
+				{c.area[lang]}
+				<a href="#home">{t("Top", "மேலே")} ↑</a>
 			</footer>
+			<aside>
+				<a
+					href={wa + encodeURIComponent(t("Hello Balu", "வணக்கம் பாலு"))}
+					aria-label="WhatsApp"
+				>
+					<MessageCircle />
+				</a>
+				<a href={tel} aria-label={t("Call", "அழைக்க")}>
+					<Phone />
+				</a>
+				<a href="#consultancy" aria-label={t("Requirements", "தேவைகள்")}>
+					<House />
+				</a>
+			</aside>
 		</>
+	);
+}
+function App() {
+	const [lang, set] = useState(localStorage.lang === "1" ? 1 : 0);
+	return (
+		<Language.Provider value={lang}>
+			<Site lang={lang} flip={() => set(1 - lang)} />
+		</Language.Provider>
 	);
 }
 createRoot(document.getElementById("root") as HTMLElement).render(<App />);

@@ -7,7 +7,9 @@ ink='#273944'
 rust='#ad6036'
 white='#fffdf3'
 def pt(x,y,z):
- return f'{271+x-y*.74:.1f},{253+x*.255+y*.46-z:.1f}'
+ tilt=[.85,.65,.56,.54,.52,.33,.40,.42,.62,.58,.45,.48,.4,.34,.3,.46][stage-1]
+ angle=[.55,.69,.74,.7,.7,.58,.52,.57,.75,.74,.80,.75,.45,.52,.59,.74][stage-1]
+ return f'{370+(x-185)-(y-110)*angle:.1f},{(300 if stage<6 else 350)+(x-185)*tilt*.55+(y-110)*tilt-z:.1f}'
 def poly(points,c,stroke='#39474b',w=.65):
  a.append(f'<polygon points="{" ".join(pt(*p) for p in points)}" fill="{c}" stroke="{stroke}" stroke-width="{w}" stroke-linejoin="round"/>')
 def box(x,y,z,b,d,h,c='#eee9db',side='#b4afa2',top=white):
@@ -32,21 +34,25 @@ def plant(x,y,h):
   u,v=r.uniform(-.25,.25),r.uniform(-.34,.34)
   if (u/.25)**2+(v/.34)**2>1:continue
   a.append(f'<ellipse cx="{X+h*u:.1f}" cy="{Y-h*(.78+v):.1f}" rx="{h*.071}" ry="{h*.057}" fill="{r.choice(["#4c6050","#79855d","#a2a273","#384f43"])}" opacity=".87"/>')
-for s in range(1,18):
- a=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590"><defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#152a34"/><stop offset=".52" stop-color="#607780"/><stop offset=".53" stop-color="#455e68"/><stop offset="1" stop-color="#203440"/></linearGradient></defs>']
+for stage,s in enumerate([2,3,4,4,5,6,7,9,10,11,11,12,13,14,16,17],1):
+ a=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -45 780 665"><defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#152a34"/><stop offset=".52" stop-color="#607780"/><stop offset=".53" stop-color="#455e68"/><stop offset="1" stop-color="#203440"/></linearGradient></defs>']
  for x in range(-50,451,50):line((x,-75,0),(x,370,0),'#948c79',.55)
  for y in range(-50,351,50):line((-85,y,0),(500,y,0),'#948c79',.55)
  box(-34,-26,-54,460,325,54,'#b39675','#94795c','#ded4bc' if s<17 else '#a7ac83')
  for z in [-41,-32,-13]:line((-34,299,z),(426,299,z),'#85684d',.6)
+ for i in range(30):
+  x=-24+i*14
+  line((x,299,-51),(x+9,299,-42),'#977452',.7)
  if s==17:plant(-22,215,152)
  grid=[(x,y) for y in (0,200) for x in (0,159,352)]
- if s==1:
+ if stage==1:
   for x,y in grid:box(x,y,0,3,3,23,rust)
   for y in [0,200]:line((0,y,13),(352,y,13),rust,2)
   for x in [0,159,352]:line((x,0,13),(x,200,13),rust,2)
  if 2<=s<=4:
   for x,y in grid:
    box(x-20,y-20,0,57,57,0,'#84684d','#745139','#674931')
+   for k in range(5,26,5):line((x-20+k,y+37,0),(x-20+k,y-20+k,0),'#936f4d',1)
    if s>=3:
     box(x-16,y-16,-32,50,50,6)
     box(x-12,y-12,-26,42,42,20,'#999690')
@@ -58,6 +64,10 @@ for s in range(1,18):
     if s==4:box(x,y,-5,18,18,33)
  if s>=5:
   for z in range(0,24,6):box(0,0,z,370,220,6,'#c29b70','#af865c','#bb9265')
+ if stage==4:
+  for z in (0,7,14):
+   box(0,204,z,370,16,7,rust)
+   box(352,0,z,18,204,7,rust,rust)
  if s==4:
   for y in [0,200]:box(0,y,15,370,20,15)
   for x in [0,159,352]:box(x,0,15,18,220,15)
@@ -116,13 +126,17 @@ for s in range(1,18):
   for x,c in [(73,'#bb4718'),(245,'#00689a')]:
    for p,q in [((x,214,32),(x,214,176)),((x,214,176),(x+68,214,176)),((x+68,214,176),(x+68,214,100))]:line(p,q,c,5)
    box(x+62,211,92,12,7,13,c)
+ if stage>=11:
+  for i in range(16):box(373,210-i*14,0,44,14,12*(i+1),"#d5d0c4","#aba799")
+  line((417,224,47),(417,0,239),ink,3)
+  for i in range(0,16,3):line((417,224-i*14,12*i),(417,224-i*14,47+12*i),ink,2)
  if s==17:
   for x in [184,216,254,294,340,388]:plant(x,269,30+x%24)
-  plant(397,182,133)
+  plant(348,268,65)
   for y in [242,274]:plant(-12,y,48)
  if s==17:
   import re
   wire=re.sub('fill="[^\"]*"','fill="none"', ''.join(a))
   (out/'blueprint.svg').write_text(wire+'</svg>')
- (out/f'house{s}.svg').write_text(''.join(a)+'</svg>')
+ (out/f'house{stage}.svg').write_text(''.join(a)+'</svg>')
 

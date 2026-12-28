@@ -1,0 +1,123 @@
+{
+	"PLOT_AREA_PRESETS": [
+		["Below 600 sq. ft.", "600 சதுர அடிக்குக் கீழ்"],
+		["600 sq. ft.", "600 சதுர அடி"],
+		["800 sq. ft.", "800 சதுர அடி"],
+		["1,000 sq. ft.", "1,000 சதுர அடி"],
+		["1,200 sq. ft. — Half ground", "1,200 சதுர அடி — அரை கிரவுண்ட்"],
+		["1,500 sq. ft.", "1,500 சதுர அடி"],
+		["1,800 sq. ft.", "1,800 சதுர அடி"],
+		["2,000 sq. ft.", "2,000 சதுர அடி"],
+		["2,400 sq. ft. — One ground", "2,400 சதுர அடி — ஒரு கிரவுண்ட்"],
+		["3,000 sq. ft.", "3,000 சதுர அடி"],
+		["3,600 sq. ft.", "3,600 சதுர அடி"],
+		["4,800 sq. ft.", "4,800 சதுர அடி"],
+		["Above 4,800 sq. ft.", "4,800 சதுர அடிக்கு மேல்"],
+		["Custom area", "தனிப்பட்ட பரப்பளவு"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"DIM_UNITS": [["Feet", "அடி"], ["Metres", "மீட்டர்"]],
+	"FACING_OPTS": [
+		["North", "வடக்கு"],
+		["South", "தெற்கு"],
+		["East", "கிழக்கு"],
+		["West", "மேற்கு"],
+		["North-East", "வடகிழக்கு"],
+		["North-West", "வடமேற்கு"],
+		["South-East", "தென்கிழக்கு"],
+		["South-West", "தென்மேற்கு"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"BUILDING_TYPES": [
+		["Individual house", "தனி வீடு"],
+		["Duplex house", "டூப்ளெக்ஸ் வீடு"],
+		["Bungalow", "பங்களா"],
+		["Residential apartment", "அடுக்குமாடிக் குடியிருப்பு"],
+		["Other", "மற்றவை"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"FLOOR_OPTS": [
+		["Ground floor only", "தரைத் தளம் மட்டும்"],
+		["Ground + 1 floor (G+1)", "தரை + 1 தளம் (G+1)"],
+		["Ground + 2 floors (G+2)", "தரை + 2 தளங்கள் (G+2)"],
+		["Ground + 3 floors (G+3)", "தரை + 3 தளங்கள் (G+3)"],
+		["Ground + 4 floors (G+4)", "தரை + 4 தளங்கள் (G+4)"],
+		["Custom", "தனிப்பட்ட எண்ணிக்கை"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"BHK_OPTS": [
+		["1 BHK", "1 BHK"],
+		["2 BHK", "2 BHK"],
+		["3 BHK", "3 BHK"],
+		["4 BHK", "4 BHK"],
+		["5 BHK", "5 BHK"],
+		["More than 5 BHK", "5 அறைகளுக்கு மேல்"],
+		["Different configuration on each floor", "ஒவ்வொரு தளத்திலும் தனி அமைப்பு"],
+		["Custom", "தனிப்பட்ட அமைப்பு"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"PARKING_OPTS": [
+		["No parking required", "வாகன நிறுத்தம் தேவையில்லை"],
+		["Two-wheeler parking", "இருசக்கர வாகன நிறுத்தம்"],
+		["One-car parking", "ஒரு கார் நிறுத்தம்"],
+		["Two-car parking", "இரண்டு கார் நிறுத்தம்"],
+		["Three or more cars", "மூன்று அல்லது அதற்கு மேற்பட்ட கார்கள்"],
+		["Full ground-floor parking", "தரைத் தளம் முழுவதும் வாகன நிறுத்தம்"],
+		["Custom parking requirements", "தனிப்பட்ட வாகன நிறுத்தத் தேவை"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"STAIR_OPTS": [
+		["Internal staircase", "உள்புறப் படிக்கட்டு"],
+		["External staircase", "வெளிப்புறப் படிக்கட்டு"],
+		["Both", "இரண்டும்"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"REQ_BOOL_OPTS": [
+		["Required", "தேவை"],
+		["Not required", "தேவையில்லை"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"VASTU_OPTS": [
+		["Vastu-based planning preferred", "வாஸ்து முறைப்படி திட்டமிடல்"],
+		["Flexible planning", "நெகிழ்வான திட்டமிடல்"],
+		["No specific preference", "குறிப்பிட்ட விருப்பம் இல்லை"],
+		["Not sure yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"BUDGET_OPTS": [
+		["Below ₹10 lakh", "₹10 லட்சத்திற்குக் கீழ்"],
+		["₹10–20 lakh", "₹10–20 லட்சம்"],
+		["₹20–30 lakh", "₹20–30 லட்சம்"],
+		["₹30–50 lakh", "₹30–50 லட்சம்"],
+		["₹50–75 lakh", "₹50–75 லட்சம்"],
+		["₹75 lakh–₹1 crore", "₹75 லட்சம் – ₹1 கோடி"],
+		["Above ₹1 crore", "₹1 கோடிக்கு மேல்"],
+		["Custom budget", "தனிப்பட்ட செலவுத் திட்டம்"],
+		["Need an estimate", "மதிப்பீடு தேவை"],
+		["Prefer not to specify", "குறிப்பிட விரும்பவில்லை"]
+	],
+	"TIMELINE_OPTS": [
+		["As soon as possible", "விரைவில் தொடங்க வேண்டும்"],
+		["Within 1 month", "1 மாதத்திற்குள்"],
+		["Within 3 months", "3 மாதத்திற்குள்"],
+		["Within 3–6 months", "3–6 மாதத்திற்குள்"],
+		["Within 6–12 months", "6–12 மாதத்திற்குள்"],
+		["After 1 year", "1 வருடத்திற்குப் பிறகு"],
+		["Just exploring options", "தகவல் சேகரிப்பு மட்டுமே"],
+		["Not decided yet", "இன்னும் முடிவு செய்யவில்லை"]
+	],
+	"ROOM_OPTS": [
+		["Living room", "வரவேற்பறை"],
+		["Dining room", "உணவருந்தும் அறை"],
+		["Kitchen", "சமையலறை"],
+		["Utility area", "பயன்பாட்டுப் பகுதி"],
+		["Pooja room", "பூஜை அறை"],
+		["Study room", "படிப்பு அறை"],
+		["Home office", "வீட்டு அலுவலகம்"],
+		["Guest bedroom", "விருந்தினர் படுக்கையறை"],
+		["Attached bathroom", "இணைந்த குளியலறை"],
+		["Common bathroom", "பொதுக் குளியலறை"],
+		["Balcony", "பால்கனி"],
+		["Store room", "பொருட்கள் வைப்பறை"],
+		["Other", "மற்றவை"]
+	]
+}

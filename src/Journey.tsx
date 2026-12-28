@@ -1,3 +1,6 @@
+import { useText } from "./core";
+import tamil from "./tamil.json";
+import { useMotion } from "./motion";
 import { useEffect, useRef, useState } from "react";
 import {
 	ArrowLeft,
@@ -17,9 +20,18 @@ export default function Journey() {
 		remember(last);
 		record(step);
 	}
+	const [blue, overlay] = useState(false);
 	const [detail, toggle] = useState(false);
-	const [name, desc, check, key] = stages[step];
+	const t = useText(),
+		off = useMotion();
+	const [pause, freeze] = useState(false);
+	const [view, pick] = useState(0);
+	const dialog = useRef<HTMLDialogElement>(null);
+	const start = useRef(0);
+	const [name, desc, check] = stages[step].map((s, i) => t(s, tamil[step][i]));
+	const label = (i: number) => t(stages[i][0], tamil[i][0]);
 	useEffect(() => {
+		if (pause || off) return;
 		let stopped = false;
 		let dispose = () => {};
 		const observer = new IntersectionObserver(
@@ -38,9 +50,23 @@ export default function Journey() {
 									trigger: track.current,
 									start: "top top",
 									end: "bottom bottom",
-									onUpdate: (self) => set(Math.round(self.progress * 16)),
+									onUpdate: (self) => {
+										const position = self.progress * 15;
+										const zoom = [
+											1, 1.15, 1.09, 1.06, 1.1, 1.08, 1.12, 1.1, 1, 1, 1.03, 1,
+											1.1, 1.04, 1.02, 1,
+										];
+										const i = Math.min(14, Math.floor(position));
+										track.current?.style.setProperty(
+											"--camera",
+											String(
+												zoom[i] + (zoom[i + 1] - zoom[i]) * (position - i),
+											),
+										);
+										set(Math.round(position));
+									},
 								});
-								set(Math.round(trigger.progress * 16));
+								set(Math.round(trigger.progress * 15));
 								return () => trigger.kill();
 							},
 						);
@@ -56,108 +82,229 @@ export default function Journey() {
 			observer.disconnect();
 			dispose();
 		};
-	}, []);
+	}, [pause, off]);
 	function go(n: number) {
 		const el = track.current;
 		if (!el) return;
 		const distance = el.offsetHeight - innerHeight;
 		if (
+			!pause &&
 			distance > 100 &&
 			matchMedia(
 				"(min-height:720px) and (prefers-reduced-motion:no-preference)",
 			).matches
 		)
 			window.scrollTo({
-				top: scrollY + el.getBoundingClientRect().top + (distance * n) / 16,
+				top: scrollY + el.getBoundingClientRect().top + (distance * n) / 15,
 				behavior: "instant",
 			});
 		set(n);
 	}
 	return (
-		<section id="journey" ref={track}>
-			<div className="sticky">
-				<div className="wrap">
-					<div className="row">
-						<h2>Construction journey</h2>
-						<button type="button" onClick={() => go(0)}>
-							<RotateCcw />
-							Replay
-						</button>
-					</div>
-					<progress
-						value={step + 1}
-						max="17"
-						aria-label="Construction progress"
-					/>
-					<div className="scene">
-						<div className="model grid">
-							<img
-								aria-hidden="true"
-								className="under"
-								src={`/${detail ? "detail" : "house"}${previous + 1}.svg`}
-								alt=""
-							/>
-							<img
-								key={step + String(detail)}
-								className={step > previous ? "assemble" : "reverse"}
-								src={`/${detail ? "detail" : "house"}${step + 1}.svg`}
-								alt={`Concept • ${key}`}
-							/>
-							<button
-								type="button"
-								aria-pressed={detail}
-								onClick={() => toggle(!detail)}
-							>
-								<ScanLine />
-								{detail ? "House view" : "Section detail"}
-							</button>
+		<>
+			<section id="journey" ref={track} className={pause ? "manual" : ""}>
+				<div className="sticky">
+					<div className="wrap">
+						<div className="row">
+							<h2>{t("Construction journey", "கட்டுமானப் பயணம்")}</h2>
+							<a href="#consultancy">{t("Skip animation", "தவிர்க்க")} ↓</a>
 						</div>
-						<div className="info">
-							<select
-								aria-label="Choose stage"
-								value={step}
-								onChange={(e) => go(+e.target.value)}
+						<progress
+							value={step + 1}
+							max="16"
+							aria-label={t("Construction progress", "கட்டுமான முன்னேற்றம்")}
+						/>
+						<div className="scene">
+							<div
+								className={blue && !detail ? "model grid lines" : "model grid"}
 							>
-								{stages.map(([title], i) => (
-									<option key={title} value={i}>
-										Stage {String(i + 1).padStart(2, "0")} / 17 · {title}
-									</option>
-								))}
-							</select>
-							<div aria-live="polite">
-								<h3>{name}</h3>
-								<p>{desc}</p>
-								<div className="check">
-									<CheckCircle />
-									{check}
+								<img
+									aria-hidden="true"
+									className="under"
+									src={
+										"/" +
+										(detail ? t("detail", "ta") : "house") +
+										(previous + 1) +
+										".svg"
+									}
+									alt=""
+								/>
+								<img
+									key={step + String(detail)}
+									className={step > previous ? "assemble" : "reverse"}
+									src={`/${detail ? t("detail", "ta") : "house"}${step + 1}.svg`}
+									alt={label(step)}
+								/>
+								<button
+									type="button"
+									aria-pressed={detail}
+									onClick={() => toggle(!detail)}
+								>
+									<ScanLine />
+									{detail
+										? t("House view", "வீடு")
+										: t("Section detail", "வெட்டுத் தோற்றம்")}
+								</button>
+							</div>
+							<div className="info">
+								<select
+									aria-label={t("Choose stage", "கட்டத்தைத் தேர்ந்தெடுக்க")}
+									value={step}
+									onChange={(e) => go(+e.target.value)}
+								>
+									{stages.map(([title], i) => (
+										<option key={title} value={i}>
+											{i + 1} / 16 · {label(i)}
+										</option>
+									))}
+								</select>
+								<div aria-live="polite">
+									<h3 key={name} className="rise">
+										{name}
+									</h3>
+									<p>{desc}</p>
+									<div className="check">
+										<CheckCircle />
+										{check}
+									</div>
+								</div>
+								<div className="row">
+									<button
+										type="button"
+										disabled={!step}
+										onClick={() => go(step - 1)}
+									>
+										<ArrowLeft />
+										{t("Previous", "முந்தைய")}
+									</button>
+									{step === 15 ? (
+										<a href="#consultancy" className="btn solid">
+											{t("Consult", "ஆலோசனை")}
+										</a>
+									) : (
+										<button
+											type="button"
+											className="solid"
+											onClick={() => go(step + 1)}
+										>
+											{t("Next stage", "அடுத்து")}
+											<ArrowRight />
+										</button>
+									)}
 								</div>
 							</div>
-							<div className="row">
+						</div>
+						<div className="choices">
+							<button
+								type="button"
+								aria-pressed={blue}
+								onClick={() => {
+									toggle(false);
+									overlay(!blue);
+								}}
+							>
+								{t("Blueprint", "வரைகோடு")}
+							</button>
+							<b>{Math.round(((step + 1) * 100) / 16)}%</b>
+							<button type="button" onClick={() => go(0)}>
+								<RotateCcw />
+								{t("Replay", "மீண்டும்")}
+							</button>
+							{!off && (
 								<button
 									type="button"
-									disabled={!step}
-									onClick={() => go(step - 1)}
+									onClick={() => {
+										freeze(!pause);
+										requestAnimationFrame(() => {
+											const el = track.current;
+											if (el)
+												window.scrollTo(
+													0,
+													scrollY +
+														el.getBoundingClientRect().top +
+														(pause
+															? (Math.max(0, el.offsetHeight - innerHeight) *
+																	step) /
+																15
+															: 0),
+												);
+										});
+									}}
 								>
-									<ArrowLeft />
-									Previous
+									{pause ? t("Resume", "தொடர்க") : t("Pause", "நிறுத்து")}
 								</button>
-								<button
-									type="button"
-									className="solid"
-									disabled={step === 16}
-									onClick={() => go(step + 1)}
-								>
-									Next stage
-									<ArrowRight />
-								</button>
-							</div>
+							)}
+							<a href="#explorer">{t("All stages", "அனைத்தும்")} ↓</a>
 						</div>
 					</div>
-					<small>
-						Concept only · {key} · Sequence varies by site and design.
-					</small>
 				</div>
-			</div>
-		</section>
+			</section>
+			<section className="wrap block" id="explorer">
+				<h2>{t("Stage explorer", "கட்டுமானக் கட்டங்கள்")}</h2>
+				<p>
+					{t(
+						"This construction visualization is illustrative. Actual construction methods, dimensions, materials and sequence depend on site conditions, approved drawings and professional assessment. A qualified engineer must approve grades, depths and reinforcement details.",
+						"இது விளக்கத்திற்கான மாதிரி. மனை ஆய்வு, அனுமதி பெற்ற வரைபடம் மற்றும் நிபுணர் ஆலோசனைப்படி முறை, அளவு, பொருள், வரிசை மாறும். கம்பி விவரம், ஆழம், தரம் ஆகியவற்றுக்கு பொறியாளர் ஒப்புதல் தேவை.",
+					)}
+				</p>
+				<div className="rail">
+					{stages.map(([title, d], i) => (
+						<article key={title}>
+							<b>{i + 1} / 16</b>
+							<img
+								loading="lazy"
+								width="280"
+								height="200"
+								src={`/house${i + 1}.svg`}
+								alt={label(i)}
+							/>
+							<h3>{label(i)}</h3>
+							<p>{t(d, tamil[i][1])}</p>
+							<button
+								type="button"
+								onClick={() => {
+									pick(i);
+									dialog.current?.showModal();
+								}}
+							>
+								{t("View details", "விவரம்")}
+							</button>
+						</article>
+					))}
+				</div>
+				<dialog
+					ref={dialog}
+					aria-label={label(view)}
+					onTouchStart={(e) => {
+						start.current = e.touches[0].clientX;
+					}}
+					onTouchEnd={(e) => {
+						const dx = start.current - e.changedTouches[0].clientX;
+						if (Math.abs(dx) > 45) pick((view + (dx > 0 ? 1 : 15)) % 16);
+					}}
+				>
+					<div className="row">
+						<h3>{label(view)}</h3>
+						<button type="button" onClick={() => dialog.current?.close()}>
+							{t("Close", "மூடு")}
+						</button>
+					</div>
+					<img
+						width="100%"
+						src={`/${t("detail", "ta")}${view + 1}.svg`}
+						alt={label(view)}
+					/>
+					<p>{t(stages[view][2], tamil[view][2])}</p>
+					<div className="row">
+						<button type="button" onClick={() => pick((view + 15) % 16)}>
+							← {t("Previous", "பின்")}
+						</button>
+						<button type="button" onClick={() => pick((view + 1) % 16)}>
+							{t("Next", "அடுத்து")} →
+						</button>
+					</div>
+				</dialog>
+			</section>
+		</>
 	);
 }

@@ -1,5 +1,8 @@
 import fs from "node:fs";
-const url = process.env.RENDER_EXTERNAL_URL || process.env.SITE_URL;
+const url =
+	process.env.RENDER_EXTERNAL_URL ||
+	process.env.SITE_URL ||
+	JSON.parse(fs.readFileSync("src/company.json", "utf8")).url;
 if (url) {
 	const base = new URL(url).origin;
 	fs.writeFileSync(
@@ -20,3 +23,27 @@ if (url) {
 		`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`,
 	);
 }
+const company = JSON.parse(fs.readFileSync("src/company.json", "utf8"));
+const root = company.url;
+fs.mkdirSync("dist/card", { recursive: true });
+fs.writeFileSync(
+	"dist/card/index.html",
+	fs
+		.readFileSync("dist/index.html", "utf8")
+		.replaceAll(root + "/", root + "/card/")
+		.replace("/card/preview.png", "/preview.png")
+		.replace(
+			/<title>.*?<\/title>/,
+			"<title>Balu | BVS Construction visiting card</title>",
+		)
+		.replace(
+			/name="description" content="[^"]*"/,
+			'name="description" content="Call Balu, save his contact or share the BVS Construction digital card."',
+		),
+);
+fs.writeFileSync(
+	"dist/sitemap.xml",
+	fs
+		.readFileSync("dist/sitemap.xml", "utf8")
+		.replace("</urlset>", "<url><loc>" + root + "/card/</loc></url></urlset>"),
+);

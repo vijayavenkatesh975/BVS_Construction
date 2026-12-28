@@ -1,27 +1,27 @@
 [
 	[
-		"Survey & marking",
-		"Walk the vacant plot, verify boundaries and mark building lines against a survey.",
-		"Confirm access, setbacks and a reference level.",
-		"Survey pegs"
-	],
-	[
-		"Excavation",
-		"Open pits along the marked grid for foundation work.",
+		"Site preparation & excavation",
+		"Clear the site, survey boundaries and mark the house before digging foundation pits.",
 		"Have the engineer check exposed soil and water conditions.",
-		"Excavation base"
+		"Plot · Excavation"
 	],
 	[
 		"Foundation & footings",
 		"Plain cement concrete (PCC) makes a clean base. Inspect footing steel and shuttering before pouring and curing concrete.",
 		"Record reinforcement and cover approval before the pour.",
-		"PCC · Footing cage"
+		"PCC Â· Footing cage"
 	],
 	[
 		"Plinth beam",
 		"Build foundation necks and the plinth beam at the base of the walls.",
 		"Check levels, beam continuity and service openings.",
-		"Plinth · Beam"
+		"Plinth Â· Beam"
+	],
+	[
+		"Below the floor",
+		"Build the low perimeter walls that contain the fill. This plinth space is not a usable basement.",
+		"Confirm floor levels and damp protection.",
+		"Plinth walls"
 	],
 	[
 		"Backfill & compaction",
@@ -33,7 +33,7 @@
 		"Concrete columns",
 		"Tie reinforcement, close formwork, place concrete and maintain curing.",
 		"Check alignment, ties and the curing log.",
-		"Steel · Shuttering"
+		"Steel Â· Shuttering"
 	],
 	[
 		"Masonry to sill",
@@ -43,27 +43,27 @@
 	],
 	[
 		"Lintel beams",
-		"Raise jambs and form supports over door and window openings.",
+		"Raise jambs and form supports over door and window openings. Complete masonry up to the roof.",
 		"Verify lintel details and levels with the engineer.",
-		"Lintel · Opening"
-	],
-	[
-		"Upper masonry",
-		"Complete wall courses above lintels up to the roof line.",
-		"Review vertical alignment and junction details.",
-		"Wall head"
+		"Lintel Â· Opening"
 	],
 	[
 		"Slab preparation",
 		"Set up temporary shuttering and tie roof steel. Coordinate conduits and sleeves before casting.",
 		"Obtain pre-pour clearance for props, steel and embedded services.",
-		"Formwork · Steel"
+		"Formwork Â· Steel"
 	],
 	[
 		"Roof slab",
 		"Place and consolidate concrete, then protect the slab during curing.",
 		"Confirm curing arrangements and approved prop removal timing.",
-		"Slab · Curing"
+		"Slab Â· Curing"
+	],
+	[
+		"Stairs & upper floors",
+		"Build the stairs to the terrace. Repeat the structural cycle only for approved extra floors.",
+		"Check clearance and railing details.",
+		"Stair flight"
 	],
 	[
 		"Parapet & waterproofing",
@@ -75,25 +75,19 @@
 		"Electrical & plumbing",
 		"Coordinate first fix before concealment. Slab conduits go in before the pour and below-floor pipes before closing floors.",
 		"Ask trades to document routes and test pipes and wiring before covering.",
-		"Power · Water"
+		"Power Â· Water"
 	],
 	[
 		"Plaster & curing",
 		"Prepare surfaces, apply specified internal and external coats and cure as required.",
 		"Review corners, flatness and moisture before finishing.",
-		"Render · Masonry"
+		"Render Â· Masonry"
 	],
 	[
-		"Fixtures & finishes",
-		"Fit flooring, windows, doors, sanitary fittings and electrical fixtures.",
-		"Try every latch, tap and switch with the relevant trade.",
-		"Frames · Flooring"
-	],
-	[
-		"Paint & detailing",
-		"Prime prepared surfaces, apply finish coats and complete trim work.",
+		"Painting & finishes",
+		"Install floors, doors, windows, fixtures and rails. Prime prepared surfaces and finish with paint.",
 		"Review colour samples and inspect edges in daylight.",
-		"Primer · Finish"
+		"Paint · Fixtures"
 	],
 	[
 		"Inspection & handover",
