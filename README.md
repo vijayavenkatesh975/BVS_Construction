@@ -2,7 +2,7 @@
 
 [Public website](https://bvs-construction.onrender.com) · [Balu’s visiting card](https://bvs-construction.onrender.com/card/)
 
-Vite, React, TypeScript and GSAP. Static English and Tamil site. No backend. Enquiries are drafts that customers send themselves. No lead persistence or analytics.
+Vite, React, TypeScript and GSAP. Static English and Tamil site. No backend. Enquiries are drafts that customers send themselves. Consultation drafts use per-tab session storage. No analytics or server-side lead storage.
 
 ## Development
 

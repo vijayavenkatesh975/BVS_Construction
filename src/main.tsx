@@ -17,6 +17,8 @@ import {
 	MapPin,
 } from "lucide-react";
 import Journey from "./Journey";
+import Enquiry from "./Enquiry";
+import "./enquiry.css";
 import Brief from "./Brief";
 import { Language, useText, tel, wa } from "./core";
 import { Experience, Card, FAQ } from "./home";
@@ -368,7 +370,7 @@ function Site({ lang, flip }: { lang: number; flip: () => void }) {
 									className="btn"
 									type="button"
 									onClick={() => {
-										change([1, 2, 0][i]);
+										change([0, 2, 0][i]);
 										location.hash = "consultancy";
 									}}
 								>
@@ -384,14 +386,75 @@ function Site({ lang, flip }: { lang: number; flip: () => void }) {
 					<div className="eyebrow">
 						{t("Customer requirements", "வாடிக்கையாளர் தேவைகள்")}
 					</div>
-					<h2>{t("Tell us about your home", "உங்கள் வீட்டுத் தேவைகள்")}</h2>
+					<h2>{t("Discuss your project", "உங்கள் வீட்டுத் தேவைகள்")}</h2>
 					<p>
 						{t(
 							"Full construction around Virudhachalam is subject to site confirmation. Skip optional questions and review before sending.",
 							"விருத்தாசலம் அருகே இடத்தை உறுதி செய்த பின் கட்டுமானம். விருப்பக் கேள்விகளைத் தவிர்த்து அனுப்பும் முன் சரிபார்க்கவும்.",
 						)}
 					</p>
-					<Brief mode={mode} change={change} />
+					<div className="paths">
+						{[
+							t("Construction", "கட்டுமானம்"),
+							t("Online planning", "இணையவழித் திட்டம்"),
+							t("Request a callback", "அழைக்கக் கோருக"),
+							t("Guided brief & PDF", "வழிகாட்டி & PDF"),
+						].map((label, i) => (
+							<button
+								type="button"
+								key={label}
+								aria-pressed={mode === [0, 2, 4, 5][i]}
+								onClick={() => change([0, 2, 4, 5][i])}
+							>
+								{label}
+							</button>
+						))}
+					</div>
+					{mode === 5 ? (
+						<Wizard />
+					) : (
+						<>
+							<p>
+								{mode === 4
+									? t(
+											"Choose when Balu can call you.",
+											"பாலு உங்களை அழைக்க ஏற்ற நேரத்தைக் குறிப்பிடவும்.",
+										)
+									: t(
+											"Only your name and project location are required.",
+											"பெயரும் திட்ட இடமும் மட்டும் அவசியம்.",
+										)}{" "}
+								{t(
+									"Drafts stay in this tab until you close it. Attach files directly in WhatsApp.",
+									"இந்தத் தாவலை மூடும் வரை வரைவு இருக்கும். கோப்புகளை வாட்ஸ்அப்பில் இணைக்கவும்.",
+								)}
+							</p>
+							<Enquiry
+								key={mode}
+								mode={mode}
+								planning={mode === 2}
+								t={t}
+								lang={lang}
+								inquiry={
+									mode === 4
+										? t(
+												"Hello Balu, please call me about my project.",
+												"வணக்கம் பாலு, எனது திட்டம் குறித்து என்னை அழைக்கவும்.",
+											)
+										: mode === 2
+											? t(
+													"Hello Balu, I would like to discuss online floor planning with BVS Construction.",
+													"வணக்கம் பாலு, இணையவழி வீட்டு வரைபடம் குறித்து பேச விரும்புகிறேன்.",
+												)
+											: t(
+													"Hello Balu, I would like to discuss construction with BVS Construction.",
+													"வணக்கம் பாலு, வீடு கட்டுவது குறித்து பேச விரும்புகிறேன்.",
+												)
+								}
+								wa={(msg) => wa + encodeURIComponent(msg)}
+							/>
+						</>
+					)}
 				</section>
 				<section id="planning" className="wrap split">
 					<h2>{t("Online planning", "இணைய ஆலோசனை")}</h2>
@@ -457,19 +520,9 @@ function Site({ lang, flip }: { lang: number; flip: () => void }) {
 						<h2>{c.phone}</h2>
 						<Actions />
 						<div className="choices">
-							<a
-								href={
-									wa +
-									encodeURIComponent(
-										t(
-											"Hello Balu, please call me to discuss my home.",
-											"வணக்கம் பாலு, வீட்டைப் பற்றிப் பேச என்னை அழைக்கவும்.",
-										),
-									)
-								}
-							>
+							<button type="button" onClick={() => {change(4);location.hash="consultancy"}}>
 								{t("Request a callback", "அழைக்கக் கோருக")}
-							</a>
+							</button>
 							<a href="/card/">{t("Visiting card", "தொடர்பு அட்டை")}</a>
 							<a href="#consultancy">{t("Enquire", "விசாரிக்க")}</a>
 						</div>
@@ -507,3 +560,8 @@ function App() {
 	);
 }
 createRoot(document.getElementById("root") as HTMLElement).render(<App />);
+
+function Wizard() {
+	const [mode, change] = useState(0);
+	return <Brief mode={mode} change={change} />;
+}

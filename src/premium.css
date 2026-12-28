@@ -512,3 +512,40 @@ details[open] p {
 	}
 }
 
+.model canvas {
+	display: block;
+	width: 100%;
+	height: min(52vh, 540px);
+}
+#journey .model .sectionView {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	background: #faf8ef;
+}
+.dimensions {
+	position: absolute;
+	right: 8px;
+	top: 8px;
+	display: flex;
+	gap: 3px;
+}
+.model .dimensions button {
+	position: static;
+	min-height: 34px;
+	padding: 6px 12px;
+}
+.dimensions button[aria-pressed="true"] {
+	background: #172d39;
+	color: white;
+}
+@media (max-width: 850px) {
+	.model canvas {
+		height: 25vh;
+	}
+}
+@media (max-height: 800px) and (min-width: 851px) {
+	.model canvas {
+		height: 45vh;
+	}
+}

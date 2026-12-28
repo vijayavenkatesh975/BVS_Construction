@@ -1,3 +1,4 @@
+import { draw } from "./assembly";
 import { useText } from "./core";
 import tamil from "./tamil.json";
 import { useMotion } from "./motion";
@@ -14,12 +15,10 @@ import stages from "./stages.json";
 export default function Journey() {
 	const track = useRef<HTMLElement>(null);
 	const [step, set] = useState(0);
-	const [previous, remember] = useState(0);
-	const [last, record] = useState(step);
-	if (last !== step) {
-		remember(last);
-		record(step);
-	}
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const [spatial, rotate] = useState(true);
+	const position = useRef(0);
+	const paint = useRef(() => {});
 	const [blue, overlay] = useState(false);
 	const [detail, toggle] = useState(false);
 	const t = useText(),
@@ -30,6 +29,19 @@ export default function Journey() {
 	const start = useRef(0);
 	const [name, desc, check] = stages[step].map((s, i) => t(s, tamil[step][i]));
 	const label = (i: number) => t(stages[i][0], tamil[i][0]);
+	useEffect(() => {
+		const el = canvas.current;
+		if (!el) return;
+		const render = () => draw(el, position.current, spatial, blue);
+		paint.current = render;
+		const observer = new ResizeObserver(render);
+		observer.observe(el);
+		render();
+		return () => {
+			observer.disconnect();
+			paint.current = () => {};
+		};
+	}, [spatial, blue]);
 	useEffect(() => {
 		if (pause || off) return;
 		let stopped = false;
@@ -51,22 +63,14 @@ export default function Journey() {
 									start: "top top",
 									end: "bottom bottom",
 									onUpdate: (self) => {
-										const position = self.progress * 15;
-										const zoom = [
-											1, 1.15, 1.09, 1.06, 1.1, 1.08, 1.12, 1.1, 1, 1, 1.03, 1,
-											1.1, 1.04, 1.02, 1,
-										];
-										const i = Math.min(14, Math.floor(position));
-										track.current?.style.setProperty(
-											"--camera",
-											String(
-												zoom[i] + (zoom[i + 1] - zoom[i]) * (position - i),
-											),
-										);
-										set(Math.round(position));
+										position.current = self.progress * 15;
+										paint.current();
+										set(Math.round(position.current));
 									},
 								});
-								set(Math.round(trigger.progress * 15));
+								position.current = trigger.progress * 15;
+								paint.current();
+								set(Math.round(position.current));
 								return () => trigger.kill();
 							},
 						);
@@ -98,6 +102,8 @@ export default function Journey() {
 				top: scrollY + el.getBoundingClientRect().top + (distance * n) / 15,
 				behavior: "instant",
 			});
+		position.current = n;
+		paint.current();
 		set(n);
 	}
 	return (
@@ -115,26 +121,35 @@ export default function Journey() {
 							aria-label={t("Construction progress", "கட்டுமான முன்னேற்றம்")}
 						/>
 						<div className="scene">
-							<div
-								className={blue && !detail ? "model grid lines" : "model grid"}
-							>
-								<img
-									aria-hidden="true"
-									className="under"
-									src={
-										"/" +
-										(detail ? t("detail", "ta") : "house") +
-										(previous + 1) +
-										".svg"
-									}
-									alt=""
+							<div className="model grid">
+								<canvas
+									ref={canvas}
+									role="img"
+									aria-label={label(step)}
+									style={{ visibility: detail ? "hidden" : "visible" }}
 								/>
-								<img
-									key={step + String(detail)}
-									className={step > previous ? "assemble" : "reverse"}
-									src={`/${detail ? t("detail", "ta") : "house"}${step + 1}.svg`}
-									alt={label(step)}
-								/>
+								{detail && (
+									<img
+										className="sectionView"
+										src={`/${t("detail", "ta")}${step + 1}.svg`}
+										alt={label(step)}
+									/>
+								)}
+								<div className="dimensions">
+									{[false, true].map((three) => (
+										<button
+											type="button"
+											key={String(three)}
+											aria-pressed={!detail && three === spatial}
+											onClick={() => {
+												toggle(false);
+												rotate(three);
+											}}
+										>
+											{three ? "3D" : "2D"}
+										</button>
+									))}
+								</div>
 								<button
 									type="button"
 									aria-pressed={detail}

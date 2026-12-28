@@ -74,6 +74,19 @@ try {
 		const stage = p.locator(".info select");
 		await p.getByText("Blueprint", { exact: true }).click();
 		await p.getByText("Blueprint", { exact: true }).click();
+		for (const mode of ["2D", "3D"]) {
+			await p.getByText(mode, { exact: true }).click();
+			const hash = () =>
+				p.locator(".model canvas").evaluate((el) => el.toDataURL());
+			const before = await hash();
+			await stage.selectOption("8");
+			await p
+				.locator(".model")
+				.screenshot({ path: ".test/" + mode + width + ".png" });
+			assert.notEqual(await hash(), before);
+			await stage.selectOption("0");
+			assert.equal(await hash(), before);
+		}
 		await p.getByText("Next stage").click();
 		await p.waitForTimeout(610);
 		await snap("scene");
@@ -99,6 +112,20 @@ try {
 		await p.getByText("Replay", { exact: true }).click();
 		assert.equal(await stage.inputValue(), "0");
 
+		const enquiry = p.locator(".enquiry-form");
+		await enquiry.locator("input").first().fill("Demo");
+		await enquiry.locator("input").nth(1).fill("Test plot");
+		await enquiry.locator("button[type=submit]").click();
+		assert(
+			decodeURIComponent(await p.evaluate(() => window.sent)).includes(
+				"Test plot",
+			),
+		);
+		await p.locator(".paths button").nth(1).click();
+		assert(await p.locator(".rooms-block").isVisible());
+		await p.locator(".paths button").nth(2).click();
+		assert(await p.locator(".enquiry-form").isVisible());
+		await p.getByText("Guided brief & PDF", { exact: true }).click();
 		const next = () => p.locator("#brief button[type=submit]").click();
 		await next();
 		assert((await p.locator("form input:invalid").count()) > 0);
